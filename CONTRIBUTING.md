@@ -13,8 +13,8 @@ Running the converter needs Python and nothing else. Working on it needs:
 - **[bun](https://bun.sh)** for the Node-shaped tooling: commitlint, Biome, Prettier,
   markdownlint-cli2 and lefthook. Not npm. The lockfile is `bun.lock`.
 - **ruff**, **pytest** and **pytest-cov**, all pinned in `requirements-dev.txt`.
-- **[Vale](https://vale.sh)**. The hooks fail when it isn't on your `PATH` rather than skipping
-  it. CI runs it too, but reports instead of blocking.
+- **Docker**. The hooks run [Vale](https://vale.sh) from its image and fail without it rather
+  than skipping it. CI runs it too, but reports instead of blocking.
 
 ## Getting set up
 
@@ -122,12 +122,12 @@ Layout and structure are one thing. Whether the prose reads well is another, and
 cover that. They check different things, so they're deployed alongside each other rather than one
 instead of the other.
 
-[Vale](https://vale.sh) checks style: house voice, weasel words, corporate speak. It uses the
-Google and proselint packages, which `vale sync` downloads rather than the repo committing them.
-So install Vale (`yay -S vale` on Arch, `brew install vale` on macOS) and run `vale sync` once
-before `bun run lint:prose` will work. The git hooks fail if Vale isn't on your `PATH`, so a missing
-install can't pass everything but CI. CI reports rather than blocks, because a merge
-stopped by an opinion teaches people to reach for `--no-verify`.
+[Vale](https://vale.sh) checks style: house voice, weasel words, corporate speak.
+`scripts/vale.sh` runs it from a [container image](https://github.com/alrayyes/vale) that carries
+the Google and proselint packages, so nothing downloads Vale or its styles.
+`.github/vale/Dockerfile` is the one place the image is pinned, and Dependabot bumps it there. The
+git hooks need Docker, so a machine without it can't pass everything but CI. CI reports rather than
+blocks, because a merge stopped by an opinion teaches people to reach for `--no-verify`.
 
 [ltex-cli-plus](https://github.com/ltex-plus/ltex-ls-plus) checks mechanics: grammar, spelling and
 punctuation, by wrapping LanguageTool. This one does fail the build, because mechanics have a
