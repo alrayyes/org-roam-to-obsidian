@@ -17,11 +17,11 @@ pre-commit:
       glob: "*.md"
       run: bunx prettier --write {staged_files} && bunx markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
-    # Style advice, reported and never fixed automatically. Fails loudly when
-    # Vale isn't installed: a missing tool must not turn the check into a no-op.
+    # Style advice, reported and never fixed automatically. Fails loudly without
+    # Docker: a missing tool must not turn the check into a no-op.
     vale:
       glob: "*.md"
-      run: vale {staged_files}
+      run: ./scripts/vale.sh {staged_files}
     prettier-yaml:
       glob: "*.{yml,yaml}"
       run: bunx prettier --write {staged_files}
