@@ -56,7 +56,11 @@ pre-push:
     # Grammar and spelling, from the same ltex-cli-plus image CI runs. Only a push
     # that touches the prose it checks, or the check itself, starts it.
     ltex:
-      glob: "{README,CONTRIBUTING,CLAUDE,INSTALL}.md,.ltex.json,scripts/lint-grammar.sh,.github/ltex/Dockerfile"
+      glob:
+        - "{README,CONTRIBUTING,CLAUDE,INSTALL}.md"
+        - ".ltex.json"
+        - "scripts/lint-grammar.sh"
+        - ".github/ltex/Dockerfile"
       run: ./scripts/lint-grammar.sh
     hadolint-check:
       run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
