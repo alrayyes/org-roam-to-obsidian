@@ -1,0 +1,3 @@
+# The threshold CI's hadolint step always used, written down so the hooks and CI
+# read one file instead of one flag.
+failure-threshold: warning

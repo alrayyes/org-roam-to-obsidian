@@ -18,11 +18,12 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # The image .github/hadolint pins, as the hooks run it; the threshold is in .hadolint.yaml.
       - name: Lint the Dockerfile
-        uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
-        with:
-          dockerfile: Dockerfile
-          failure-threshold: warning
+        run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
+
+      - name: Check the wrapper the hooks run their images through
+        run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh
 
   build:
     name: Build and publish

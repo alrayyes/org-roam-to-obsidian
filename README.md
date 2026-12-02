@@ -63,7 +63,7 @@ Extract org-mode properties to frontmatter:
 
 ### Options
 
-- `-i, --input`: Input directory containing org-roam files (default: `~/Documents/slip-box`)
+- `-i, --input`: Input directory containing `org-roam` files (default: `~/Documents/slip-box`)
 - `-o, --output`: Output directory for Markdown files (default: `./output`)
 - `-p, --properties`: org-mode properties to extract, for example `filetags` or `roam_refs`
 - `--no-created`: Disable adding created timestamp from filename
