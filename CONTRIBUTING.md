@@ -69,11 +69,12 @@ everyone gets the same version of them:
 
 - **pre-commit**: Fixes staged files in place. `ruff format` and `ruff check --fix` on Python,
   `prettier --write` then `markdownlint-cli2 --fix` on Markdown, `prettier --write` on YAML,
-  `biome check --write` on JSON. Each command works from the staged files only, and none builds an
+  `biome check --write` on JSON, and `hadolint` on a staged `Dockerfile`, from the image
+  `.github/hadolint` pins. Each command works from the staged files only, and none builds an
   image or skips because a tool is missing
 - **commit-msg**: Validates commit messages with [commitlint](https://commitlint.js.org/) following [Conventional Commits](https://www.conventionalcommits.org/)
-- **pre-push**: Runs `pytest`, a `docker build` (hadolint only reads the `Dockerfile` as text, so nothing else
-  shows the image still builds), then re-runs all of the above across
+- **pre-push**: Runs `pytest`, `hadolint` and the grammar check, a `docker build` (hadolint only reads the
+  `Dockerfile` as text, so nothing else shows the image still builds), then re-runs all of the above across
   the whole repository in check mode, so nothing reaches the remote that CI would reject
 
 The hooks and the GitHub Actions workflows run the same commands on purpose. The hook catches a
@@ -131,10 +132,10 @@ blocks, because a merge stopped by an opinion teaches people to reach for `--no-
 
 [ltex-cli-plus](https://github.com/ltex-plus/ltex-ls-plus) checks mechanics: grammar, spelling and
 punctuation, by wrapping LanguageTool. This one does fail the build, because mechanics have a
-right answer. It stays out of the git hooks, since it's a ~300 MB download shipping its own Java
-runtime and that's more than a commit should wait on. Run the same engine in your editor over LSP
-(`ltex-ls-plus`, or `harper-ls` if you want something lighter) and CI becomes the fallback instead
-of the first time you hear about a typo.
+right answer. `scripts/lint-grammar.sh` runs it from the image `.github/ltex/Dockerfile` pins, at
+push and in CI, so the first run pulls the image and later ones start in seconds. Run the same
+engine in your editor over LSP (`ltex-ls-plus`, or `harper-ls` if you want something lighter) to
+hear about a typo as you type.
 
 `styles/House/` holds the rules no published style guide covers. `Filler.yml` catches the
 vocabulary that says nothing, and `EmDash.yml` complains when a paragraph leans on more than one

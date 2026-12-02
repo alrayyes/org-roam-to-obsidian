@@ -9,9 +9,6 @@ on:
 # Two jobs rather than one script running both, so a red pipeline says which
 # tier failed. A grammar mistake is a mistake; a style alert is an opinion, and
 # the two are answered differently.
-env:
-  LTEX_VERSION: "18.7.0"
-
 jobs:
   vale:
     name: Vale (style)
@@ -38,25 +35,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Install ltex-cli-plus
-        run: |
-          curl -sSLf -o ltex.tar.gz \
-            "https://github.com/ltex-plus/ltex-ls-plus/releases/download/${LTEX_VERSION}/ltex-ls-plus-${LTEX_VERSION}-linux-x64.tar.gz"
-          tar -xzf ltex.tar.gz
-          echo "$PWD/ltex-ls-plus-${LTEX_VERSION}/bin" >> "$GITHUB_PATH"
-
-      # ltex-cli-plus exits 3 when it finds something, not 1, so a job that
-      # tested for a specific code would pass a failing document.
-      #
-      # The file list is explicit rather than a glob: this is the prose we
-      # write, and CHANGELOG.md is generated text that belongs to nobody's
-      # grammar checker. Add new pages here as they appear.
+      # The same script the pre-push hook runs, from the image
+      # .github/ltex/Dockerfile pins. ltex-cli-plus exits 3 when it finds
+      # something, not 1, so the script lets any non-zero fail.
       - name: Run LTeX
-        env:
-          # The archive ships its own JDK 21, which is the reason for taking the
-          # -linux-x64 build, but its launcher only falls back to that JDK when
-          # JAVA_HOME is empty. GitHub runners preset JAVA_HOME to Java 17, and
-          # LTeX is compiled for 21, so it dies with UnsupportedClassVersionError
-          # unless we clear it. Nothing else in this job wants Java.
-          JAVA_HOME: ""
-        run: ltex-cli-plus --client-configuration=.ltex.json README.md CONTRIBUTING.md CLAUDE.md INSTALL.md
+        run: ./scripts/lint-grammar.sh
