@@ -15,8 +15,8 @@
   "config": {
     "default": true,
 
-    // Line length is a judgement call, and proseWrap: "preserve" means
-    // Prettier will not reflow to satisfy it.
+    // Line length is a judgement call, and Biome keeps line breaks
+    // as written and will not reflow to satisfy it.
     "MD013": false,
     // Inline HTML is occasionally the only way to say something in Markdown.
     "MD033": false,

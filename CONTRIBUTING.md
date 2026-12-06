@@ -10,7 +10,7 @@ on the same commands, and every one of them is here for a reason recorded below.
 
 Running the converter needs Python and nothing else. Working on it needs:
 
-- **[bun](https://bun.sh)** for the Node-shaped tooling: commitlint, Biome, Prettier,
+- **[bun](https://bun.sh)** for the Node-shaped tooling: commitlint, Biome,
   markdownlint-cli2 and lefthook. Not npm. The lockfile is `bun.lock`.
 - **ruff**, **pytest** and **pytest-cov**, all pinned in `requirements-dev.txt`.
 - **Docker**. The hooks run [Vale](https://vale.sh) from its image and fail without it rather
@@ -68,7 +68,7 @@ pinned in `package.json` like every other tool here, so `bun install` puts the h
 everyone gets the same version of them:
 
 - **pre-commit**: Fixes staged files in place. `ruff format` and `ruff check --fix` on Python,
-  `prettier --write` then `markdownlint-cli2 --fix` on Markdown, `prettier --write` on YAML,
+  `biome format --write` then `markdownlint-cli2 --fix` on Markdown, `biome format --write` on YAML,
   `biome check --write` on JSON, and `hadolint` on a staged `Dockerfile`, from the image
   `.github/hadolint` pins. Each command works from the staged files only, and none builds an
   image or skips because a tool is missing
@@ -82,24 +82,22 @@ problem early; CI is the gate you can't skip. You can run the checks yourself wi
 `bun run format:md`, `bun run lint:md`, `bun run lint:yaml` and `bun run lint:json`. Each one has
 a `:fix` counterpart that writes instead of complaining.
 
-Markdown gets two tools because they answer different questions. Prettier owns the layout, and
+Markdown gets two tools because they answer different questions. Biome owns the layout, and
 it's the only thing here that aligns a table's pipes and pads its cells. markdownlint-cli2 then
-judges the structure of what Prettier produced: heading levels, list markers, dead links.
+judges the structure of what Biome produced: heading levels, list markers, dead links.
 
-The order matters, which is why both the hook and CI run Prettier first. The other way round,
-markdownlint spends its effort fixing something Prettier is about to overwrite. Where the two
+The order matters, which is why both the hook and CI run Biome first. The other way round,
+markdownlint spends its effort fixing something Biome is about to overwrite. Where the two
 disagree about a character, the markdownlint rule comes off in `.markdownlint-cli2.jsonc` instead
 of being left to fight.
 
-Prettier runs with `proseWrap: "preserve"`, so it never reflows a paragraph you wrote. It leaves
+Biome keeps line breaks as written, so it never reflows a paragraph you wrote. It leaves
 `CHANGELOG.md` alone too, because release-please owns that file.
 
-JSON belongs to [Biome](https://biomejs.dev), not Prettier. Biome leads on every file type it
-supports, and Prettier is only here to fill the gaps it leaves. Today those gaps are Markdown and
-YAML. `.prettierignore` lists the extensions Biome owns, so nobody later reads Prettier's presence
-as permission to hand it the JavaScript, and the day Biome ships a YAML formatter that list grows
-by one line. `biome.json` turns on comments and trailing commas for the parser, because
-`.markdownlint-cli2.jsonc` uses both, and it skips `bun.lock`.
+[Biome](https://biomejs.dev) formats JSON, Markdown and YAML. `biome.json` lists
+the files it covers, so nobody later hands it the JavaScript by accident. It turns on
+comments and trailing commas for the parser, because `.markdownlint-cli2.jsonc` uses
+both, and it skips `bun.lock`.
 
 ## Dependency advisories
 

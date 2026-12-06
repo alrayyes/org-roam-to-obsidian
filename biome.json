@@ -1,7 +1,20 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["**/*.json", "**/*.jsonc", "!bun.lock", "!node_modules", "!.venv"]
+    "includes": [
+      "**/*.yaml",
+      "**/*.yml",
+      "**/*.md",
+      "**/*.json",
+      "**/*.jsonc",
+      "!bun.lock",
+      "!node_modules",
+      "!.venv",
+      "!CHANGELOG.md",
+      "!.claude/commands/opsx",
+      "!.claude/skills/openspec-*",
+      "!.claude"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -17,6 +30,22 @@
     "formatter": {
       "enabled": true,
       "trailingCommas": "none"
+    }
+  },
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true
     }
   }
 }
