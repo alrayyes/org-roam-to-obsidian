@@ -22,12 +22,12 @@
   "scripts": {
     "prepare": "lefthook install",
     "format:md": "biome format .",
-    "format:md:fix": "biome format --write",
+    "format:md:fix": "biome format --write .",
     "lint:md": "markdownlint-cli2",
     "lint:md:fix": "markdownlint-cli2 --fix",
     "lint:prose": "./scripts/vale.sh --glob='!{.venv/**,node_modules/**,output/**,styles/**,CHANGELOG.md,.claude/commands/opsx/**,.claude/skills/openspec-*/**,openspec/specs/**}' .",
     "lint:yaml": "biome format .",
-    "lint:yaml:fix": "biome format --write",
+    "lint:yaml:fix": "biome format --write .",
     "lint:json": "biome check",
     "lint:json:fix": "biome check --write"
   }
