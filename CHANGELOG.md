@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.9](https://github.com/alrayyes/org-roam-to-obsidian/compare/v3.9.8...v3.9.9) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ci:** name the Pages artifact per attempt so a re-run can deploy ([#286](https://github.com/alrayyes/org-roam-to-obsidian/issues/286)) ([b10be7a](https://github.com/alrayyes/org-roam-to-obsidian/commit/b10be7a82e539c7fb8a3a98d8b438908bb9afa6a))
+
 ## [3.9.8](https://github.com/alrayyes/org-roam-to-obsidian/compare/v3.9.7...v3.9.8) (2026-11-24)
 
 
