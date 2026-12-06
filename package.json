@@ -8,8 +8,7 @@
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "lefthook": "2.2.4",
-    "markdownlint-cli2": "0.24.2",
-    "prettier": "3.10.1"
+    "markdownlint-cli2": "0.24.2"
   },
   "overrides": {
     "fast-uri": "3.1.8",
@@ -22,13 +21,13 @@
   ],
   "scripts": {
     "prepare": "lefthook install",
-    "format:md": "prettier --check '**/*.md'",
-    "format:md:fix": "prettier --write '**/*.md'",
+    "format:md": "biome format .",
+    "format:md:fix": "biome format --write",
     "lint:md": "markdownlint-cli2",
     "lint:md:fix": "markdownlint-cli2 --fix",
     "lint:prose": "./scripts/vale.sh --glob='!{.venv/**,node_modules/**,output/**,styles/**,CHANGELOG.md,.claude/commands/opsx/**,.claude/skills/openspec-*/**,openspec/specs/**}' .",
-    "lint:yaml": "prettier --check '**/*.{yml,yaml}'",
-    "lint:yaml:fix": "prettier --write '**/*.{yml,yaml}'",
+    "lint:yaml": "biome format .",
+    "lint:yaml:fix": "biome format --write",
     "lint:json": "biome check",
     "lint:json:fix": "biome check --write"
   }

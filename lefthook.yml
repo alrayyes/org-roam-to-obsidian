@@ -9,13 +9,13 @@ pre-commit:
       glob: "*.py"
       run: .venv/bin/ruff check --fix {staged_files}
       stage_fixed: true
-    # Prettier decides the layout and markdownlint then judges what Prettier
+    # Biome decides the layout and markdownlint then judges what Biome
     # produced. Run them the other way round and markdownlint spends its time
-    # fixing something Prettier is about to overwrite, so these two share one
+    # fixing something Biome is about to overwrite, so these two share one
     # command rather than racing each other in the parallel group.
     markdown:
       glob: "*.md"
-      run: bunx prettier --write {staged_files} && bunx markdownlint-cli2 --fix {staged_files}
+      run: bunx biome format --write {staged_files} && bunx markdownlint-cli2 --fix {staged_files}
       stage_fixed: true
     # Style advice, reported and never fixed automatically. Fails loudly without
     # Docker: a missing tool must not turn the check into a no-op.
@@ -26,9 +26,9 @@ pre-commit:
     hadolint:
       glob: "Dockerfile"
       run: git show :Dockerfile | ./scripts/hook-tool.sh hadolint hadolint -
-    prettier-yaml:
+    biome-yaml:
       glob: "*.{yml,yaml}"
-      run: bunx prettier --write {staged_files}
+      run: bunx biome format --write {staged_files}
       stage_fixed: true
     biome:
       glob: "*.{json,jsonc}"
@@ -49,7 +49,7 @@ pre-push:
       run: .venv/bin/ruff format --check .
     ruff-check:
       run: .venv/bin/ruff check .
-    prettier-md:
+    biome-md:
       run: bun run format:md
     markdownlint:
       run: bun run lint:md
@@ -68,7 +68,7 @@ pre-push:
       run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh
     vale:
       run: bun run lint:prose
-    prettier-yaml:
+    biome-yaml:
       run: bun run lint:yaml
     biome:
       run: bun run lint:json
