@@ -10,7 +10,7 @@ on the same commands, and every one of them is here for a reason recorded below.
 
 Running the converter needs Python and nothing else. Working on it needs:
 
-- **[bun](https://bun.sh)** for the Node-shaped tooling: commitlint, Biome, Biome,
+- **[bun](https://bun.sh)** for the Node-shaped tooling: commitlint, Biome,
   markdownlint-cli2 and lefthook. Not npm. The lockfile is `bun.lock`.
 - **ruff**, **pytest** and **pytest-cov**, all pinned in `requirements-dev.txt`.
 - **Docker**. The hooks run [Vale](https://vale.sh) from its image and fail without it rather
@@ -91,7 +91,7 @@ markdownlint spends its effort fixing something Biome is about to overwrite. Whe
 disagree about a character, the markdownlint rule comes off in `.markdownlint-cli2.jsonc` instead
 of being left to fight.
 
-Biome runs with `proseWrap: "preserve"`, so it never reflows a paragraph you wrote. It leaves
+Biome keeps line breaks as written, so it never reflows a paragraph you wrote. It leaves
 `CHANGELOG.md` alone too, because release-please owns that file.
 
 [Biome](https://biomejs.dev) formats JSON, Markdown and YAML. `biome.json` lists
