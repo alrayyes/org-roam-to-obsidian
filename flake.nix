@@ -54,6 +54,12 @@
             homepage = "https://github.com/alrayyes/org-roam-to-obsidian";
             license = pkgs.lib.licenses.gpl3Plus;
             mainProgram = "org-roam-to-obsidian";
+            maintainers = [
+              {
+                name = "Ryan Kes";
+                email = "alias+nix@ryankes.eu";
+              }
+            ];
           };
         };
 
