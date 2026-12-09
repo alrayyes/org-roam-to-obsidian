@@ -1,4 +1,4 @@
-# Maintainer: Ryan Kes <511318+alrayyes@users.noreply.github.com>
+# Maintainer: Ryan Kes <alias+aur@ryankes.eu>
 pkgname=org-roam-to-obsidian
 pkgver=3.8.2
 pkgrel=1
