@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.10](https://github.com/alrayyes/org-roam-to-obsidian/compare/v3.9.9...v3.9.10) (2026-12-18)
+
+
+### Documentation
+
+* **ci:** say why each fetch-depth: 0 needs history ([#300](https://github.com/alrayyes/org-roam-to-obsidian/issues/300)) ([3b652ab](https://github.com/alrayyes/org-roam-to-obsidian/commit/3b652ab6d46959514684d3d6789fa2fdb7ea23c3))
+
 ## [3.9.9](https://github.com/alrayyes/org-roam-to-obsidian/compare/v3.9.8...v3.9.9) (2026-12-06)
 
 
