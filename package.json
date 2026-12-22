@@ -7,7 +7,7 @@
     "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "lefthook": "2.3.2",
+    "lefthook": "2.3.3",
     "markdownlint-cli2": "0.25.0"
   },
   "overrides": {
