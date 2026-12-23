@@ -3,7 +3,7 @@
 # whole image; a builder stage would only add a layer that produces no artefact.
 # Pinned to the multi-platform index digest, not a single image digest. Pin the
 # amd64 manifest instead and the arm64 build silently uses the wrong base.
-FROM python:3.15-alpine@sha256:0f9552bb28711333da16915ec146f5e6bb44a7fdac9ced15dc17c2e0206346dd
+FROM python:3.15-alpine@sha256:13776e2caf0d34b5e76aedb7cec8682d4912b694e2cfda15ec7391124c1d211b
 
 # Read by the label below rather than hardcoded, so the release workflow stamps
 # the tag it is building without this file changing every release.
