@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.9.11](https://github.com/alrayyes/org-roam-to-obsidian/compare/v3.9.10...v3.9.11) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** bump python from `0f9552b` to `13776e2` ([#304](https://github.com/alrayyes/org-roam-to-obsidian/issues/304)) ([d6dfd0b](https://github.com/alrayyes/org-roam-to-obsidian/commit/d6dfd0baa02b0a8786b5e712e26457b58a627e1f))
+
 ## [3.9.10](https://github.com/alrayyes/org-roam-to-obsidian/compare/v3.9.9...v3.9.10) (2026-12-18)
 
 
