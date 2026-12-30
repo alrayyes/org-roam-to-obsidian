@@ -36,6 +36,13 @@ updates:
       prefix: "chore"
       prefix-development: "chore"
       include: "scope"
+    groups:
+      python:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+      python-major:
+        patterns: ["*"]
+        update-types: ["major"]
 
   # flake.nix's own inputs (nixpkgs, flake-utils), pinned in flake.lock.
   - package-ecosystem: "nix"

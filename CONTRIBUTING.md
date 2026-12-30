@@ -12,7 +12,7 @@ Running the converter needs Python and nothing else. Working on it needs:
 
 - **[bun](https://bun.sh)** for the Node-shaped tooling: commitlint, Biome,
   markdownlint-cli2 and lefthook. Not npm. The lockfile is `bun.lock`.
-- **ruff**, **pytest** and **pytest-cov**, all pinned in `requirements-dev.txt`.
+- **ruff**, **pytest**, **pytest-cov** and **vulture**, all pinned in `requirements-dev.txt`.
 - **Docker**. The hooks run [Vale](https://vale.sh) from its image and fail without it rather
   than skipping it. CI runs it too, but reports instead of blocking.
 
@@ -60,6 +60,17 @@ The suite runs on `pre-push`, and in CI against Python 3.14.
 CI also collects coverage with `pytest-cov` and uploads it to
 [Codecov](https://codecov.io/gh/alrayyes/org-roam-to-obsidian). Run
 `pytest --cov --cov-report=term` locally to see the same numbers.
+
+## Dead code
+
+CI runs [vulture](https://github.com/jendrikseipp/vulture) over `convert.py`
+and `scripts/`, and reports without failing:
+
+```bash
+vulture convert.py scripts
+```
+
+It doesn't scan `tests/`, so code only a test calls still shows up.
 
 ## Git hooks
 
