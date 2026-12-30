@@ -27,6 +27,11 @@ jobs:
       - name: Run ruff check
         run: ruff check .
 
+      # Report-only: vulture exits 3 on findings, anything else is a broken run.
+      # tests/ isn't scanned, or a function only a test calls would count as used.
+      - name: vulture (report-only)
+        run: vulture convert.py scripts || [ $? -eq 3 ]
+
   # Fails only on advisories this change adds to requirements-dev.txt over its base
   # (rules/dependencies.md). What is already on main is the scan's to track, in
   # advisory-scan.yml, so a new advisory never turns an unrelated pull request red. The
