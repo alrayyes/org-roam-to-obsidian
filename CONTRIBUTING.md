@@ -23,7 +23,7 @@ Running the converter needs Python and nothing else. Working on it needs:
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 
-# Install Python development tools — ruff and pytest (pinned in requirements-dev.txt)
+# Install Python development tools — ruff, pytest and vulture (pinned in requirements-dev.txt)
 pip install -r requirements-dev.txt
 
 # Install the Node-shaped tooling with Bun. This also installs the git hooks:
